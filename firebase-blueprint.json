@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "DownloadLog": {
+      "title": "Download Log",
+      "description": "Record of each download attempt.",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string" },
+        "url": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "success": { "type": "boolean" }
+      },
+      "required": ["platform", "timestamp"]
+    },
+    "Config": {
+      "title": "App Config",
+      "description": "Global application configuration.",
+      "type": "object",
+      "properties": {
+        "tagline": { "type": "string" },
+        "maintenanceMode": { "type": "boolean" },
+        "announcement": { "type": "string" }
+      }
+    },
+    "Admin": {
+      "title": "Administrator",
+      "description": "User with dashboard access.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "downloads": {
+      "schema": "DownloadLog",
+      "description": "Collection of download logs."
+    },
+    "config": {
+      "schema": "Config",
+      "description": "Global settings (use doc 'global')."
+    },
+    "admins": {
+      "schema": "Admin",
+      "description": "Users allowed to access the dashboard."
+    }
+  }
+}

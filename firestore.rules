@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == "joedyajojoj@gmail.com" ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Public can create logs, only admin can read
+    match /downloads/{logId} {
+      allow create: if true; // In a production app, we might want to check for rate limiting or valid fields
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Global config: read by all, write by admin
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Admins collection: managed by the super-admin
+    match /admins/{adminId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
