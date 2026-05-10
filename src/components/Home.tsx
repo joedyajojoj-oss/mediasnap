@@ -6,6 +6,7 @@ import axios from 'axios';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { collection, addDoc, Timestamp, doc, onSnapshot } from 'firebase/firestore';
 import { Trash2, History, ExternalLink, Clock } from 'lucide-react';
+import AdSense from './AdSense';
 
 interface DownloadFormat {
   quality: string;
@@ -515,28 +516,11 @@ export default function Home() {
             {/* Results Ad Unit */}
             <div className="mt-8 pt-8 border-t border-gray-50 dark:border-gray-800">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[9px] font-black text-gray-300 dark:text-gray-600 uppercase tracking-[0.2em]">Sponsored Property</span>
+                <span className="text-[9px] font-black text-gray-300 dark:text-gray-600 uppercase tracking-[0.2em]">Sponsored Content</span>
                 <span className="text-[8px] text-gray-400 font-bold italic">Advertisement</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 flex items-center gap-4 group cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                  <div className="w-12 h-12 bg-blue-600/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                    <Zap className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-gray-900 dark:text-white truncate">Fastest VPN 2024</h4>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">Secure your downloads with 256-bit encryption.</p>
-                  </div>
-                </div>
-                <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl p-4 flex items-center gap-4 group cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                  <div className="w-12 h-12 bg-purple-600/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                    <Share2 className="w-6 h-6 text-purple-600" />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-gray-900 dark:text-white truncate">Cloud Storage Pro</h4>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">Get 1TB free for your social media backups.</p>
-                  </div>
-                </div>
+              <div className="w-full min-h-[100px] overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-800/30">
+                <AdSense slot="results_native" format="fluid" style={{ display: 'block' }} />
               </div>
             </div>
           </motion.div>
@@ -544,9 +528,8 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Ad Middle */}
-      <div id="ad-middle" className="w-full mb-20 bg-white dark:bg-gray-900 border border-dashed border-gray-300 dark:border-gray-700 rounded-2xl min-h-[250px] flex flex-col items-center justify-center gap-2 text-[10px] text-gray-300 dark:text-gray-600 uppercase tracking-[0.2em]">
-        <span>Rectangle Advertisement</span>
-        <span className="text-[8px]">300x250 pixels</span>
+      <div id="ad-middle" className="w-full mb-20 bg-white dark:bg-gray-900 rounded-2xl min-h-[250px] flex items-center justify-center overflow-hidden border border-gray-100 dark:border-gray-800">
+        <AdSense slot="middle_rectangle" format="rectangle" style={{ display: 'block', width: '300px', height: '250px' }} />
       </div>
 
       {/* How it Works Section */}
@@ -569,6 +552,15 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* History Ad */}
+      {history.length > 0 && (
+        <div className="w-full mb-12 flex justify-center">
+          <div className="w-full max-w-[728px] h-[90px] overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900">
+            <AdSense slot="history_banner" style={{ display: 'block', height: '90px' }} />
+          </div>
+        </div>
+      )}
 
       {/* Download History Section */}
       {history.length > 0 && (
@@ -625,8 +617,15 @@ export default function Home() {
         </section>
       )}
 
+      {/* FAQ Ad */}
+      <div className="w-full mb-12 flex justify-center">
+        <div className="w-full max-w-[728px] min-h-[90px] overflow-hidden rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800">
+          <AdSense slot="faq_banner" style={{ display: 'block', width: '100%' }} />
+        </div>
+      </div>
+
       {/* FAQ Section */}
-      <section className="w-full max-w-2xl">
+      <section className="w-full max-w-2xl mb-20">
         <h2 className="text-2xl font-black text-center mb-10 tracking-tight text-gray-900 dark:text-white">{t('faq')}</h2>
         <div className="space-y-3">
           {[1,2,3,4,5].map((i) => (

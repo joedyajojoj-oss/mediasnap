@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Globe, Download, Sun, Moon } from 'lucide-react';
+import AdSense from './AdSense';
 
 const languages = [
   { code: 'en', name: 'English' },
@@ -40,8 +41,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-[#F5F5F5] dark:bg-gray-950 font-sans text-gray-900 dark:text-gray-100 flex flex-col transition-colors duration-300">
       {/* Top Ad */}
       <div className="w-full bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 py-2 flex justify-center sticky top-0 z-[60]">
-        <div id="ad-header" className="w-full max-w-[728px] h-[60px] bg-gray-100 dark:bg-gray-800 border border-dashed border-gray-300 dark:border-gray-700 flex items-center justify-center text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-widest mx-4">
-          Advertisement - 728x90
+        <div id="ad-header" className="w-full max-w-[728px] min-h-[60px] mx-4">
+          <AdSense slot="header_banner" style={{ display: 'block', height: '60px' }} />
         </div>
       </div>
 
@@ -112,8 +113,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           
-          <div id="ad-footer" className="mt-8 bg-gray-100 dark:bg-gray-900 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl min-h-[90px] flex items-center justify-center text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-widest">
-            Bottom Ads - Universal
+          <div id="ad-footer" className="mt-8 bg-gray-50 dark:bg-gray-900 rounded-xl min-h-[90px] overflow-hidden">
+            <AdSense slot="footer_banner" style={{ display: 'block', height: '90px' }} />
           </div>
         </div>
       </footer>

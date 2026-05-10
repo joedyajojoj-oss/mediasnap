@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import Home from './Home';
 import { Helmet } from 'react-helmet-async';
 import { Download } from 'lucide-react';
+import AdSense from './AdSense';
 
 export default function PlatformPage() {
   const { 'platform-downloader': platformParam } = useParams();
@@ -30,6 +31,11 @@ export default function PlatformPage() {
       <Home />
 
       <div className="max-w-4xl mx-auto px-4 pb-20 mt-[-40px]">
+        {/* Platform Specific Ad */}
+        <div className="mb-12 bg-white dark:bg-gray-900 rounded-2xl min-h-[90px] overflow-hidden border border-gray-100 dark:border-gray-800 flex items-center justify-center">
+          <AdSense slot="platform_banner" style={{ display: 'block', width: '100%', height: '90px' }} />
+        </div>
+
         <div className="bg-white dark:bg-gray-900 rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors">
           <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight">How to download from {platformName}?</h2>
           <p className="text-gray-500 dark:text-gray-400 mb-8 leading-relaxed font-medium">
